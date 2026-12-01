@@ -1,3 +1,5 @@
+import { CalendarMonthSettingsValidator } from "./calendar-month-settings-validator";
+
 export type CalendarMonthSettings = {
    /*****
      Defaults to most recent setting, or if never set, current year
@@ -42,11 +44,15 @@ export type CalendarMonthData = Required<CalendarMonthSettings> & {
 };
 
 export declare class CalendarMonth {
+   private __settingsValidator;
    private __data;
 
    get data(): CalendarMonthData;
 
-   constructor(settings?: CalendarMonthSettings);
+   constructor(
+      settings?: CalendarMonthSettings,
+      __settingsValidator?: CalendarMonthSettingsValidator
+   );
 
    set(settings?: CalendarMonthSettings): void;
 }
